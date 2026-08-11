@@ -2,153 +2,62 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de Mercado</title>
-
-    <style>
-        body{
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            padding: 20px;
-        }
-
-        h1{
-            text-align: center;
-        }
-
-        .contenedor{
-            max-width: 800px;
-            margin: auto;
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-        }
-
-        input{
-            padding: 10px;
-            margin: 5px;
-            width: 25%;
-        }
-
-        button{
-            padding: 10px 20px;
-            background-color: green;
-            color: white;
-            border: none;
-            cursor: pointer;
-            border-radius: 5px;
-        }
-
-        button:hover{
-            background-color: darkgreen;
-        }
-
-        table{
-            width: 100%;
-            margin-top: 20px;
-            border-collapse: collapse;
-        }
-
-        th, td{
-            border: 1px solid #ccc;
-            padding: 10px;
-            text-align: center;
-        }
-
-        th{
-            background-color: #eaeaea;
-        }
-
-        #totalGeneral{
-            margin-top: 20px;
-            font-size: 22px;
-            font-weight: bold;
-            color: green;
-        }
-    </style>
 </head>
 <body>
 
-    <div class="contenedor">
+    <h1>Lista de Mercado</h1>
 
-        <h1>Lista de Mercado</h1>
+    <label>Producto:</label>
+    <input type="text" id="producto">
 
-        <input type="text" id="producto" placeholder="Producto">
-        <input type="number" id="cantidad" placeholder="Cantidad">
-        <input type="number" id="precio" placeholder="Precio">
+    <label>Cantidad:</label>
+    <input type="number" id="cantidad">
 
-        <button onclick="agregarProducto()">Agregar</button>
+    <label>Precio:</label>
+    <input type="number" id="precio">
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Producto</th>
-                    <th>Cantidad</th>
-                    <th>Precio</th>
-                    <th>Total</th>
-                </tr>
-            </thead>
-            <tbody id="tablaProductos"></tbody>
-        </table>
+    <button onclick="agregar()">Agregar</button>
 
-        <h2 id="totalGeneral">Total Gastado: $0</h2>
+    <h3>Productos</h3>
+    <ul id="lista"></ul>
 
-    </div>
+    <h3 id="totalGeneral">Total Gastado: $0</h3>
 
     <script>
-
         let totalGastado = 0;
 
-        function agregarProducto(){
+        function agregar() {
 
             let producto = document.getElementById("producto").value;
             let cantidad = parseInt(document.getElementById("cantidad").value);
             let precio = parseFloat(document.getElementById("precio").value);
 
-            if(producto === "" || isNaN(cantidad) || isNaN(precio)){
-                alert("Por favor complete todos los campos");
+            if (producto === "" || isNaN(cantidad) || isNaN(precio)) {
+                alert("Complete todos los campos");
                 return;
             }
 
             let total = cantidad * precio;
-
             totalGastado += total;
 
-            // Crear fila
-            let fila = document.createElement("tr");
+            let item = document.createElement("li");
 
-            // Crear columnas
-            let tdProducto = document.createElement("td");
-            tdProducto.textContent = producto;
+            item.textContent =
+                "Producto: " + producto +
+                " | Cantidad: " + cantidad +
+                " | Precio: $" + precio +
+                " | Total: $" + total;
 
-            let tdCantidad = document.createElement("td");
-            tdCantidad.textContent = cantidad;
+            document.getElementById("lista").appendChild(item);
 
-            let tdPrecio = document.createElement("td");
-            tdPrecio.textContent = "$" + precio;
-
-            let tdTotal = document.createElement("td");
-            tdTotal.textContent = "$" + total;
-
-            // Agregar columnas a la fila
-            fila.appendChild(tdProducto);
-            fila.appendChild(tdCantidad);
-            fila.appendChild(tdPrecio);
-            fila.appendChild(tdTotal);
-
-            // Agregar fila a la tabla
-            document.getElementById("tablaProductos").appendChild(fila);
-
-            // Actualizar total general
             document.getElementById("totalGeneral").textContent =
                 "Total Gastado: $" + totalGastado;
 
-            // Limpiar campos
             document.getElementById("producto").value = "";
             document.getElementById("cantidad").value = "";
             document.getElementById("precio").value = "";
         }
-
     </script>
 
 </body>
